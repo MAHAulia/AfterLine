@@ -1,0 +1,584 @@
+/* ============================================
+   PROJECT X — BEYBLADE X INSPIRED LANDING PAGE
+   Pure Vanilla CSS + Scroll Progress Variable
+   ============================================ */
+
+:root {
+  --bg-void: #04070e;
+  --bg-panel: #070d18;
+  --cyan: #00f0ff;
+  --blue: #1a6dff;
+  --crimson: #ff2e63;
+  --ice: #f3f9ff;
+  --muted: #8fa6c6;
+
+  /* Driven smoothly by script.js from 0 (closed) to 1 (fully open) */
+  --p: 0;
+  --p-curtain: 0;
+  --p-welcome: 0;
+  --p-welcome-y: 0px;
+  --p-welcome-scale: 1;
+  --p-reveal: 0;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--bg-void);
+  color: var(--ice);
+  font-family: "Rajdhani", "Segoe UI", system-ui, sans-serif;
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--bg-void);
+  overflow-x: clip;
+}
+
+/* ---------- Progress Rail ---------- */
+.progress-rail {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 4px;
+  height: 100vh;
+  background: rgba(255, 255, 255, 0.06);
+  z-index: 90;
+  pointer-events: none;
+}
+
+.progress-fill {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, var(--cyan), var(--blue), var(--crimson));
+  transform-origin: top center;
+  transform: scaleY(var(--p));
+  box-shadow: 0 0 12px var(--cyan);
+}
+
+/* ---------- Minimal HUD Header ---------- */
+.hud-top {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.4rem 2.2rem;
+  z-index: 80;
+  pointer-events: none;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: "Orbitron", "Segoe UI", sans-serif;
+  font-weight: 800;
+  font-size: 1rem;
+  letter-spacing: 0.24em;
+  color: var(--ice);
+  text-shadow: 0 0 14px rgba(0, 240, 255, 0.35);
+}
+
+.brand-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 12px var(--cyan), 0 0 24px rgba(0, 240, 255, 0.7);
+}
+
+.brand .accent {
+  color: var(--cyan);
+}
+
+.hud-status {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: "Orbitron", "Segoe UI", sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.2em;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid rgba(0, 240, 255, 0.28);
+  background: rgba(5, 11, 22, 0.55);
+  backdrop-filter: blur(8px);
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+}
+
+.status-label {
+  color: var(--muted);
+}
+
+.status-value {
+  color: var(--cyan);
+  min-width: 3.1ch;
+  text-align: right;
+}
+
+/* ---------- Tall Scroll Track + Sticky Viewport ---------- */
+.scroll-track {
+  position: relative;
+  height: 480vh;
+}
+
+.stage {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  perspective: 1400px;
+  background: radial-gradient(circle at 50% 50%, #0b1930 0%, #04070e 65%);
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* ---------- Layer 1: Deep Parallax Background ---------- */
+.layer-bg {
+  transform: translate3d(0, calc(var(--p) * -45px), 0) scale(calc(1 + var(--p) * 0.14));
+  will-change: transform;
+}
+
+.grid-plane {
+  position: absolute;
+  inset: -20%;
+  background-image:
+    linear-gradient(rgba(0, 240, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.07) 1px, transparent 1px);
+  background-size: 68px 68px;
+  mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.9) 25%, transparent 72%);
+  -webkit-mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.9) 25%, transparent 72%);
+}
+
+.radial-aura {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(0, 240, 255, 0.22) 0%, transparent 45%),
+    radial-gradient(circle at 50% 50%, rgba(255, 46, 99, 0.14) 0%, transparent 62%);
+  opacity: calc(0.35 + var(--p) * 0.65);
+}
+
+/* ---------- Layer 2: Beyblade X Stadium Rings ---------- */
+.layer-rings {
+  display: grid;
+  place-items: center;
+  transform: translate3d(0, calc(var(--p) * -90px), 0);
+  will-change: transform;
+}
+
+.arena-ring {
+  position: absolute;
+  width: min(88vmin, 820px);
+  height: min(88vmin, 820px);
+  will-change: transform;
+}
+
+.ring-outer {
+  transform: rotate(calc(var(--p) * 140deg)) scale(calc(0.92 + var(--p) * 0.35));
+  opacity: calc(0.45 + var(--p) * 0.45);
+}
+
+.ring-inner {
+  width: min(68vmin, 600px);
+  height: min(68vmin, 600px);
+  transform: rotate(calc(var(--p) * -210deg)) scale(calc(0.8 + var(--p) * 0.4));
+  opacity: calc(0.35 + var(--p) * 0.6);
+}
+
+/* ---------- Layer 3A: Welcome to 2027 ---------- */
+.layer-welcome {
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  z-index: 19;
+  opacity: var(--p-welcome);
+  transform:
+    translate3d(0, var(--p-welcome-y), 0)
+    scale(var(--p-welcome-scale));
+  will-change: transform, opacity;
+}
+
+.welcome-title {
+  font-family: "Orbitron", "Segoe UI", sans-serif;
+  font-weight: 900;
+  font-size: clamp(2.4rem, 7vw, 5.6rem);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  background: linear-gradient(90deg, #ffffff 0%, #c8f9ff 45%, var(--cyan) 80%, #ffffff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 26px rgba(0, 240, 255, 0.45));
+}
+
+/* ---------- Layer 3B: Revealed Text ("Upcomming Project X 2027") ---------- */
+.layer-reveal {
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  z-index: 20;
+  opacity: var(--p-reveal);
+  transform:
+    translate3d(0, calc((1 - var(--p-reveal)) * 72px), 0)
+    scale(calc(0.86 + var(--p-reveal) * 0.14));
+  will-change: transform, opacity;
+}
+
+.reveal-card {
+  text-align: center;
+  max-width: 960px;
+  padding: 2.8rem 2.2rem;
+  position: relative;
+}
+
+.eyebrow {
+  font-family: "Orbitron", "Segoe UI", sans-serif;
+  font-size: clamp(0.75rem, 1.4vw, 0.95rem);
+  letter-spacing: 0.42em;
+  color: var(--cyan);
+  margin-bottom: 1.15rem;
+  text-shadow: 0 0 18px rgba(0, 240, 255, 0.6);
+}
+
+.reveal-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  font-family: "Orbitron", "Segoe UI", sans-serif;
+  font-weight: 900;
+  line-height: 1.06;
+  text-transform: uppercase;
+}
+
+.title-glow {
+  font-size: clamp(2.1rem, 6.2vw, 4.8rem);
+  letter-spacing: 0.14em;
+  background: linear-gradient(90deg, #ffffff 0%, #c8f9ff 40%, var(--cyan) 75%, #ffffff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 22px rgba(0, 240, 255, 0.42));
+}
+
+.title-main {
+  font-size: clamp(2.35rem, 6.8vw, 5.4rem);
+  letter-spacing: 0.1em;
+  color: var(--ice);
+  text-shadow:
+    0 0 24px rgba(0, 240, 255, 0.35),
+    0 0 58px rgba(26, 109, 255, 0.38);
+}
+
+.x-inline {
+  color: var(--cyan);
+  -webkit-text-fill-color: var(--cyan);
+  display: inline-block;
+  padding: 0 0.08em;
+  text-shadow:
+    0 0 16px var(--cyan),
+    0 0 42px var(--crimson);
+}
+
+.divider-line {
+  width: min(360px, 70%);
+  height: 2px;
+  margin: 1.65rem auto 1.25rem;
+  background: linear-gradient(90deg, transparent, var(--cyan), var(--crimson), transparent);
+  box-shadow: 0 0 14px rgba(0, 240, 255, 0.65);
+}
+
+.reveal-sub {
+  font-size: clamp(0.95rem, 1.8vw, 1.22rem);
+  letter-spacing: 0.28em;
+  color: #c2d7f2;
+  font-weight: 600;
+}
+
+.meta-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.chip {
+  font-family: "Orbitron", "Segoe UI", sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  padding: 0.5rem 1.05rem;
+  border: 1px solid rgba(0, 240, 255, 0.35);
+  background: rgba(7, 19, 38, 0.65);
+  color: var(--ice);
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+}
+
+.chip-accent {
+  border-color: rgba(255, 46, 99, 0.55);
+  color: #ffd6e2;
+  box-shadow: 0 0 18px rgba(255, 46, 99, 0.22);
+}
+
+/* ---------- Layer 4: Floating Energy Sparks (Parallax) ---------- */
+.layer-sparks {
+  z-index: 25;
+  overflow: hidden;
+}
+
+.spark {
+  position: absolute;
+  width: var(--size, 4px);
+  height: var(--size, 4px);
+  border-radius: 50%;
+  background: var(--color, var(--cyan));
+  box-shadow: 0 0 12px var(--color, var(--cyan));
+  left: var(--x, 50%);
+  top: var(--y, 50%);
+  opacity: calc(var(--base-o, 0.6) * (0.5 + var(--p) * 0.5));
+  transform:
+    translate3d(
+      calc(var(--dx, 0px) * var(--p)),
+      calc(var(--dy, -120px) * var(--p)),
+      0
+    )
+    scale(calc(0.8 + var(--p) * 0.6));
+  will-change: transform;
+}
+
+/* ---------- Layer 5: Giant Futuristic X Curtain ---------- */
+.layer-curtain {
+  z-index: 40;
+  display: flex;
+  transform-style: preserve-3d;
+}
+
+.seam-flash {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 6px;
+  transform: translateX(-50%) scaleX(calc(1 + var(--p-curtain) * 10));
+  background: linear-gradient(180deg, transparent 5%, var(--cyan) 32%, #ffffff 50%, var(--crimson) 68%, transparent 95%);
+  box-shadow: 0 0 36px var(--cyan), 0 0 70px rgba(0, 240, 255, 0.7);
+  opacity: calc(1 - var(--p-curtain) * 1.4);
+  z-index: 45;
+}
+
+.curtain-half {
+  position: relative;
+  width: 50%;
+  height: 100%;
+  overflow: hidden;
+  will-change: transform, opacity;
+  background: var(--bg-panel);
+}
+
+.curtain-left {
+  transform:
+    translate3d(calc(var(--p-curtain) * -106%), 0, 0)
+    rotateY(calc(var(--p-curtain) * 18deg));
+  transform-origin: left center;
+  border-right: 1px solid rgba(0, 240, 255, 0.45);
+  box-shadow: 12px 0 42px rgba(0, 0, 0, 0.75);
+}
+
+.curtain-right {
+  transform:
+    translate3d(calc(var(--p-curtain) * 106%), 0, 0)
+    rotateY(calc(var(--p-curtain) * -18deg));
+  transform-origin: right center;
+  border-left: 1px solid rgba(0, 240, 255, 0.45);
+  box-shadow: -12px 0 42px rgba(0, 0, 0, 0.75);
+}
+
+.curtain-panel {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 100% 50%, rgba(0, 240, 255, 0.14), transparent 52%),
+    linear-gradient(135deg, #040811 0%, #091326 55%, #060b16 100%);
+}
+
+.panel-right {
+  background:
+    radial-gradient(circle at 0% 50%, rgba(255, 46, 99, 0.12), transparent 52%),
+    linear-gradient(225deg, #040811 0%, #091326 55%, #060b16 100%);
+}
+
+.panel-tech-lines {
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.018) 0px,
+      rgba(255, 255, 255, 0.018) 2px,
+      transparent 2px,
+      transparent 26px
+    );
+}
+
+/* Position each half of the SVG X cleanly across the center seam */
+.x-half-svg {
+  position: absolute;
+  top: 50%;
+  width: 200%;
+  height: 100%;
+  max-height: 100vh;
+  transform: translateY(-50%) scale(calc(1 + var(--p-curtain) * 0.12));
+  filter: drop-shadow(0 0 28px rgba(0, 240, 255, 0.25));
+}
+
+.x-svg-left {
+  left: 0;
+}
+
+.x-svg-right {
+  right: 0;
+}
+
+.curtain-center-tag {
+  position: absolute;
+  left: 50%;
+  bottom: 13%;
+  transform: translateX(-50%) translateY(calc(var(--p-curtain) * 28px));
+  font-family: "Orbitron", "Segoe UI", sans-serif;
+  font-size: clamp(0.68rem, 1.25vw, 0.85rem);
+  letter-spacing: 0.38em;
+  color: rgba(243, 249, 255, 0.85);
+  text-shadow: 0 0 12px rgba(0, 240, 255, 0.7);
+  white-space: nowrap;
+  z-index: 46;
+  opacity: calc(1 - var(--p-curtain) * 2.2);
+}
+
+/* ---------- Corner HUD Brackets ---------- */
+.corner {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  border-color: rgba(0, 240, 255, 0.42);
+  border-style: solid;
+  z-index: 70;
+  pointer-events: none;
+}
+
+.tl { top: 4.5rem; left: 2rem; border-width: 2px 0 0 2px; }
+.tr { top: 4.5rem; right: 2rem; border-width: 2px 2px 0 0; }
+.bl { bottom: 2rem; left: 2rem; border-width: 0 0 2px 2px; }
+.br { bottom: 2rem; right: 2rem; border-width: 0 2px 2px 0; }
+
+/* ---------- Scroll Hint ---------- */
+.scroll-hint {
+  position: absolute;
+  bottom: 2.2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  z-index: 75;
+  pointer-events: none;
+  opacity: calc(1 - var(--p) * 5);
+  transition: opacity 0.2s linear;
+}
+
+.hint-text {
+  font-family: "Orbitron", "Segoe UI", sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.34em;
+  color: var(--cyan);
+}
+
+.hint-line {
+  width: 2px;
+  height: 36px;
+  background: rgba(0, 240, 255, 0.22);
+  position: relative;
+  overflow: hidden;
+}
+
+.hint-dot {
+  position: absolute;
+  top: 0;
+  left: -2px;
+  width: 6px;
+  height: 12px;
+  background: var(--cyan);
+  box-shadow: 0 0 10px var(--cyan);
+  border-radius: 999px;
+  animation: scrollBounce 1.55s ease-in-out infinite;
+}
+
+@keyframes scrollBounce {
+  0% { transform: translateY(-100%); opacity: 0; }
+  35% { opacity: 1; }
+  100% { transform: translateY(38px); opacity: 0; }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 680px) {
+  .hud-top {
+    padding: 1rem 1.2rem;
+  }
+
+  .brand {
+    font-size: 0.85rem;
+    letter-spacing: 0.18em;
+  }
+
+  .hud-status {
+    font-size: 0.66rem;
+    padding: 0.35rem 0.65rem;
+  }
+
+  .corner {
+    width: 18px;
+    height: 18px;
+  }
+
+  .tl { top: 4rem; left: 1rem; }
+  .tr { top: 4rem; right: 1rem; }
+  .bl { bottom: 1rem; left: 1rem; }
+  .br { bottom: 1rem; right: 1rem; }
+
+  .curtain-center-tag {
+    bottom: 18%;
+    letter-spacing: 0.24em;
+  }
+
+  .reveal-sub {
+    letter-spacing: 0.16em;
+  }
+}
+
+/* ---------- Reduced Motion Respect ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hint-dot {
+    animation: none;
+  }
+}

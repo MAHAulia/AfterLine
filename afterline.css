@@ -1,0 +1,835 @@
+/* ============================================
+   AFTERLINE — JANUARY 2027 EDITION
+   Palette inspired by Afterline Schedule Poster:
+   Electric Violet (#5b21e6 / #7c3aed), Soft Ice
+   Cyan (#cdeef7), and Deep Midnight Navy (#0b1026)
+   ============================================ */
+
+:root {
+  --bg-void: #080616;
+  --bg-panel: #0e0a24;
+  --violet: #5b21e6;
+  --violet-bright: #8b5cf6;
+  --violet-soft: #a78bfa;
+  --ice-pill: #cdeef7;
+  --ice-strong: #9be0f2;
+  --navy-ink: #0c142a;
+  --ice-text: #f3f7ff;
+  --muted: #b3b9d8;
+
+  /* Driven smoothly by afterline.js from 0 (closed) to 1 (fully open) */
+  --p: 0;
+  --p-curtain: 0;
+  --p-welcome: 0;
+  --p-welcome-y: 0px;
+  --p-welcome-scale: 1;
+  --p-reveal: 0;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--bg-void);
+  color: var(--ice-text);
+  font-family: "Rajdhani", "Segoe UI", system-ui, sans-serif;
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--bg-void);
+  overflow-x: clip;
+}
+
+/* ---------- Progress Rail ---------- */
+.progress-rail {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 4px;
+  height: 100vh;
+  background: rgba(255, 255, 255, 0.06);
+  z-index: 90;
+  pointer-events: none;
+}
+
+.progress-fill {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, var(--ice-pill), var(--violet-bright), var(--violet));
+  transform-origin: top center;
+  transform: scaleY(var(--p));
+  box-shadow: 0 0 12px var(--violet-bright);
+}
+
+/* ---------- Minimal HUD Header ---------- */
+.hud-top {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem 2.2rem;
+  z-index: 80;
+  pointer-events: none;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: "Orbitron", "Segoe UI", sans-serif;
+  font-weight: 800;
+  font-size: 1rem;
+  letter-spacing: 0.22em;
+  color: var(--ice-pill);
+  text-shadow: 0 0 16px rgba(124, 58, 237, 0.55);
+}
+
+.brand-logo {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  border-radius: 50%;
+  background: #ffffff;
+  padding: 2px;
+  box-shadow: 0 0 12px rgba(205, 238, 247, 0.45);
+}
+
+.brand .accent {
+  color: var(--violet-soft);
+}
+
+.hud-status {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: "Orbitron", "Segoe UI", sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid rgba(205, 238, 247, 0.35);
+  background: rgba(16, 11, 40, 0.6);
+  backdrop-filter: blur(8px);
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+}
+
+.status-label {
+  color: var(--ice-pill);
+}
+
+.status-value {
+  color: var(--violet-soft);
+  min-width: 3.1ch;
+  text-align: right;
+}
+
+/* ---------- Tall Scroll Track + Fixed Viewport ---------- */
+.scroll-track {
+  position: relative;
+  height: 980vh;
+}
+
+.stage {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  perspective: 1400px;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(91, 33, 230, 0.28) 0%, transparent 45%),
+    radial-gradient(circle at 82% 78%, rgba(205, 238, 247, 0.16) 0%, transparent 48%),
+    linear-gradient(145deg, #09061a 0%, #100c2b 50%, #070917 100%);
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* ---------- Layer 1: Deep Parallax Background ---------- */
+.layer-bg {
+  transform: translate3d(0, calc(var(--p) * -45px), 0) scale(calc(1 + var(--p) * 0.14));
+  will-change: transform;
+}
+
+.grid-plane {
+  position: absolute;
+  inset: -20%;
+  background-image:
+    linear-gradient(rgba(205, 238, 247, 0.065) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(167, 139, 250, 0.075) 1px, transparent 1px);
+  background-size: 68px 68px;
+  mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.9) 25%, transparent 72%);
+  -webkit-mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.9) 25%, transparent 72%);
+}
+
+.radial-aura {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 48%, rgba(124, 58, 237, 0.28) 0%, transparent 48%),
+    radial-gradient(circle at 50% 52%, rgba(205, 238, 247, 0.14) 0%, transparent 62%);
+  opacity: calc(0.35 + var(--p) * 0.65);
+}
+
+/* ---------- Layer 2: Stadium Rings ---------- */
+.layer-rings {
+  display: grid;
+  place-items: center;
+  transform: translate3d(0, calc(var(--p) * -90px), 0);
+  will-change: transform;
+}
+
+.arena-ring {
+  position: absolute;
+  width: min(88vmin, 820px);
+  height: min(88vmin, 820px);
+  will-change: transform;
+}
+
+.ring-outer {
+  transform: rotate(calc(var(--p) * 140deg)) scale(calc(0.92 + var(--p) * 0.35));
+  opacity: calc(0.45 + var(--p) * 0.45);
+}
+
+.ring-inner {
+  width: min(68vmin, 600px);
+  height: min(68vmin, 600px);
+  transform: rotate(calc(var(--p) * -210deg)) scale(calc(0.8 + var(--p) * 0.4));
+  opacity: calc(0.35 + var(--p) * 0.6);
+}
+
+/* ---------- Layer 3A: Welcome to 2027 ---------- */
+.layer-welcome {
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  z-index: 19;
+  opacity: var(--p-welcome);
+  transform:
+    translate3d(0, var(--p-welcome-y), 0)
+    scale(var(--p-welcome-scale));
+  will-change: transform, opacity;
+}
+
+.reveal-card {
+  text-align: center;
+  max-width: 960px;
+  padding: 2.5rem 2rem;
+}
+
+.eyebrow {
+  font-family: "Orbitron", "Segoe UI", sans-serif;
+  font-size: clamp(0.7rem, 1.3vw, 0.88rem);
+  letter-spacing: 0.38em;
+  color: var(--ice-pill);
+  margin-bottom: 0.7rem;
+  text-shadow: 0 0 18px rgba(205, 238, 247, 0.45);
+}
+
+.welcome-title {
+  font-family: "Orbitron", "Segoe UI", sans-serif;
+  font-weight: 900;
+  font-size: clamp(2.4rem, 7vw, 5.4rem);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  background: linear-gradient(90deg, #ffffff 0%, var(--ice-pill) 50%, var(--violet-soft) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 26px rgba(124, 58, 237, 0.5));
+}
+
+.x-inline {
+  color: var(--violet-bright);
+  -webkit-text-fill-color: var(--ice-pill);
+  display: inline-block;
+  padding: 0 0.08em;
+  text-shadow:
+    0 0 18px var(--violet-bright),
+    0 0 42px rgba(205, 238, 247, 0.65);
+}
+
+.divider-line {
+  width: min(360px, 70%);
+  height: 2px;
+  margin: 1.5rem auto 1.15rem;
+  background: linear-gradient(90deg, transparent, var(--ice-pill), var(--violet-bright), transparent);
+  box-shadow: 0 0 14px rgba(167, 139, 250, 0.65);
+}
+
+.reveal-sub {
+  font-size: clamp(0.9rem, 1.6vw, 1.15rem);
+  letter-spacing: 0.28em;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+/* ---------- Layer 3B: One-by-One Event Spotlight Slides ---------- */
+.layer-events {
+  z-index: 22;
+}
+
+.event-slide {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 5rem 1.5rem 3rem;
+  opacity: 0;
+  transform: translate3d(0, 72px, 0) scale(0.9);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.event-spotlight {
+  width: min(640px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 1.3rem;
+  padding: clamp(1.6rem, 3.6vw, 2.6rem);
+  border-radius: 28px;
+  background: linear-gradient(155deg, rgba(22, 16, 56, 0.92) 0%, rgba(11, 14, 34, 0.9) 100%);
+  border: 1.5px solid rgba(205, 238, 247, 0.34);
+  box-shadow:
+    0 24px 64px rgba(4, 3, 14, 0.6),
+    0 0 42px rgba(91, 33, 230, 0.25),
+    inset 0 1px 0 rgba(205, 238, 247, 0.22);
+  backdrop-filter: blur(12px);
+}
+
+.spotlight-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.collab-pill {
+  font-family: "Orbitron", "Segoe UI", sans-serif;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: var(--navy-ink);
+  background: var(--ice-pill);
+  padding: 0.48rem 1.1rem;
+  border-radius: 999px;
+  box-shadow: 0 0 20px rgba(205, 238, 247, 0.28);
+}
+
+.step-badge {
+  font-family: "Orbitron", "Segoe UI", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  color: var(--violet-soft);
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid rgba(167, 139, 250, 0.45);
+  background: rgba(91, 33, 230, 0.18);
+}
+
+.event-head {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.event-num {
+  font-family: "Orbitron", "Segoe UI", sans-serif;
+  font-weight: 900;
+  font-size: clamp(3rem, 6vw, 4.4rem);
+  line-height: 1;
+  color: var(--violet-soft);
+  text-shadow: 0 0 24px rgba(124, 58, 237, 0.8);
+}
+
+.event-heading h3 {
+  font-family: "Orbitron", "Segoe UI", sans-serif;
+  font-weight: 900;
+  font-size: clamp(1.35rem, 3vw, 2.05rem);
+  letter-spacing: 0.06em;
+  color: #ffffff;
+  line-height: 1.12;
+}
+
+.event-type {
+  display: inline-block;
+  font-size: clamp(0.88rem, 1.4vw, 1.05rem);
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  color: var(--ice-pill);
+  margin-top: 0.25rem;
+}
+
+.event-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+  padding: 1.25rem 1.4rem;
+  border-radius: 20px;
+  background: var(--ice-pill);
+  color: var(--navy-ink);
+}
+
+.event-date {
+  font-family: "Orbitron", "Segoe UI", sans-serif;
+  font-weight: 900;
+  font-size: clamp(1.05rem, 2vw, 1.32rem);
+  letter-spacing: 0.04em;
+  color: var(--navy-ink);
+}
+
+.event-class {
+  font-size: clamp(1.05rem, 1.9vw, 1.22rem);
+  font-weight: 700;
+  color: #243055;
+}
+
+.prize-pill {
+  align-self: flex-start;
+  margin-top: 0.35rem;
+  font-family: "Orbitron", "Segoe UI", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 0.38rem 0.95rem;
+  border-radius: 999px;
+  background: var(--violet);
+  color: #ffffff;
+}
+
+.official-pill {
+  background: var(--navy-ink);
+  color: var(--ice-pill);
+}
+
+.event-audience {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.aud-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-right: 0.25rem;
+}
+
+.aud-pill {
+  font-size: 0.88rem;
+  font-weight: 700;
+  padding: 0.32rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(205, 238, 247, 0.14);
+  border: 1px solid rgba(205, 238, 247, 0.45);
+  color: var(--ice-pill);
+}
+
+/* ---------- Layer 3C: Final Summary Grid (All 4 Events Together) ---------- */
+.layer-summary {
+  display: grid;
+  place-items: center;
+  padding: 4.8rem 2rem 2.4rem;
+  z-index: 23;
+  opacity: 0;
+  transform: translate3d(0, 68px, 0) scale(0.92);
+  pointer-events: none;
+  will-change: transform, opacity;
+  overflow-y: auto;
+}
+
+.schedule-shell {
+  width: min(1060px, 100%);
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.schedule-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(205, 238, 247, 0.24);
+}
+
+.schedule-title {
+  font-family: "Orbitron", "Segoe UI", sans-serif;
+  font-weight: 900;
+  font-size: clamp(1.85rem, 4.2vw, 3rem);
+  letter-spacing: 0.1em;
+  line-height: 1.05;
+  color: var(--ice-text);
+  text-shadow: 0 0 24px rgba(124, 58, 237, 0.45);
+}
+
+.year-accent {
+  color: var(--ice-pill);
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.summary-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1.1rem 1.25rem;
+  border-radius: 20px;
+  background: linear-gradient(155deg, rgba(22, 16, 54, 0.9) 0%, rgba(12, 16, 38, 0.88) 100%);
+  border: 1px solid rgba(205, 238, 247, 0.3);
+  box-shadow: 0 14px 32px rgba(4, 3, 14, 0.45);
+  backdrop-filter: blur(10px);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.summary-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--ice-pill);
+}
+
+.summary-head {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.summary-num {
+  font-family: "Orbitron", "Segoe UI", sans-serif;
+  font-weight: 900;
+  font-size: clamp(1.85rem, 3vw, 2.45rem);
+  line-height: 1;
+  color: var(--violet-soft);
+  text-shadow: 0 0 16px rgba(124, 58, 237, 0.75);
+}
+
+.summary-head h3 {
+  font-family: "Orbitron", "Segoe UI", sans-serif;
+  font-weight: 800;
+  font-size: clamp(0.92rem, 1.45vw, 1.15rem);
+  letter-spacing: 0.05em;
+  color: #ffffff;
+}
+
+.summary-type {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: var(--ice-pill);
+}
+
+.summary-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+  padding: 0.8rem 1rem;
+  border-radius: 14px;
+  background: var(--ice-pill);
+  color: var(--navy-ink);
+}
+
+.summary-date {
+  font-family: "Orbitron", "Segoe UI", sans-serif;
+  font-weight: 800;
+  font-size: 0.88rem;
+}
+
+.summary-class {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: #243055;
+}
+
+.summary-prize {
+  align-self: flex-start;
+  margin-top: 0.2rem;
+  font-family: "Orbitron", "Segoe UI", sans-serif;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  padding: 0.26rem 0.7rem;
+  border-radius: 999px;
+  background: var(--violet);
+  color: #ffffff;
+}
+
+.summary-aud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+/* ---------- Layer 4: Floating Energy Sparks ---------- */
+.layer-sparks {
+  z-index: 25;
+  overflow: hidden;
+}
+
+.spark {
+  position: absolute;
+  width: var(--size, 4px);
+  height: var(--size, 4px);
+  border-radius: 50%;
+  background: var(--color, var(--ice-pill));
+  box-shadow: 0 0 12px var(--color, var(--violet-soft));
+  left: var(--x, 50%);
+  top: var(--y, 50%);
+  opacity: calc(var(--base-o, 0.6) * (0.5 + var(--p) * 0.5));
+  transform:
+    translate3d(
+      calc(var(--dx, 0px) * var(--p)),
+      calc(var(--dy, -120px) * var(--p)),
+      0
+    )
+    scale(calc(0.8 + var(--p) * 0.6));
+  will-change: transform;
+}
+
+/* ---------- Layer 5: Seamless Afterline Wordmark Curtain ---------- */
+.layer-curtain {
+  z-index: 40;
+  display: flex;
+  transform-style: preserve-3d;
+}
+
+.curtain-half {
+  position: relative;
+  width: 50%;
+  height: 100%;
+  overflow: hidden;
+  will-change: transform, opacity;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.curtain-left {
+  transform:
+    translate3d(calc(var(--p-curtain) * -106%), 0, 0)
+    rotateY(calc(var(--p-curtain) * 16deg));
+  transform-origin: left center;
+}
+
+.curtain-right {
+  transform:
+    translate3d(calc(var(--p-curtain) * 106%), 0, 0)
+    rotateY(calc(var(--p-curtain) * -16deg));
+  transform-origin: right center;
+}
+
+/* Single continuous 200%-wide background clipped cleanly across left/right halves — zero center seam */
+.curtain-panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 200%;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(124, 58, 237, 0.24) 0%, rgba(205, 238, 247, 0.06) 28%, transparent 56%),
+    linear-gradient(180deg, #09061a 0%, #110b2e 50%, #09061a 100%);
+}
+
+.panel-left {
+  left: 0;
+}
+
+.panel-right {
+  right: 0;
+}
+
+.panel-tech-lines {
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(
+      -45deg,
+      rgba(205, 238, 247, 0.018) 0px,
+      rgba(205, 238, 247, 0.018) 2px,
+      transparent 2px,
+      transparent 28px
+    );
+}
+
+.curtain-logo-wrap {
+  position: absolute;
+  top: 50%;
+  width: 200%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  transform: translateY(-50%) scale(calc(1 + var(--p-curtain) * 0.12));
+  padding: 0 2rem;
+}
+
+.wrap-left { left: 0; }
+.wrap-right { right: 0; }
+
+.full-wordmark-img {
+  width: min(82vw, 860px);
+  height: auto;
+  display: block;
+  object-fit: contain;
+  user-select: none;
+  pointer-events: none;
+  filter:
+    drop-shadow(1.5px 0 0 #ffffff)
+    drop-shadow(-1.5px 0 0 #ffffff)
+    drop-shadow(0 1.5px 0 #ffffff)
+    drop-shadow(0 -1.5px 0 #ffffff)
+    drop-shadow(0 0 14px rgba(205, 238, 247, 0.7))
+    drop-shadow(0 0 36px rgba(124, 58, 237, 0.75))
+    brightness(1.2)
+    saturate(1.15);
+}
+
+.curtain-center-tag {
+  position: absolute;
+  left: 50%;
+  bottom: 13%;
+  transform: translateX(-50%) translateY(calc(var(--p-curtain) * 28px));
+  font-family: "Orbitron", "Segoe UI", sans-serif;
+  font-size: clamp(0.68rem, 1.25vw, 0.85rem);
+  letter-spacing: 0.34em;
+  color: rgba(205, 238, 247, 0.9);
+  text-shadow: 0 0 12px rgba(124, 58, 237, 0.8);
+  white-space: nowrap;
+  z-index: 46;
+  opacity: calc(1 - var(--p-curtain) * 2.2);
+}
+
+/* ---------- Corner HUD Brackets ---------- */
+.corner {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-color: rgba(205, 238, 247, 0.42);
+  border-style: solid;
+  z-index: 70;
+  pointer-events: none;
+}
+
+.tl { top: 4.5rem; left: 2rem; border-width: 2px 0 0 2px; }
+.tr { top: 4.5rem; right: 2rem; border-width: 2px 2px 0 0; }
+.bl { bottom: 2rem; left: 2rem; border-width: 0 0 2px 2px; }
+.br { bottom: 2rem; right: 2rem; border-width: 0 2px 2px 0; }
+
+/* ---------- Scroll Hint ---------- */
+.scroll-hint {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  z-index: 75;
+  pointer-events: none;
+  opacity: calc(1 - var(--p) * 5);
+}
+
+.hint-text {
+  font-family: "Orbitron", "Segoe UI", sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.34em;
+  color: var(--ice-pill);
+}
+
+.hint-line {
+  width: 2px;
+  height: 36px;
+  background: rgba(205, 238, 247, 0.25);
+  position: relative;
+  overflow: hidden;
+}
+
+.hint-dot {
+  position: absolute;
+  top: 0;
+  left: -2px;
+  width: 6px;
+  height: 12px;
+  background: var(--violet-soft);
+  box-shadow: 0 0 10px var(--ice-pill);
+  border-radius: 999px;
+  animation: scrollBounce 1.55s ease-in-out infinite;
+}
+
+@keyframes scrollBounce {
+  0% { transform: translateY(-100%); opacity: 0; }
+  35% { opacity: 1; }
+  100% { transform: translateY(38px); opacity: 0; }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 820px) {
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .layer-summary {
+    align-items: start;
+    padding: 4.5rem 1.25rem 2.5rem;
+  }
+}
+
+@media (max-width: 680px) {
+  .hud-top {
+    padding: 1rem 1.2rem;
+  }
+
+  .brand {
+    font-size: 0.85rem;
+    letter-spacing: 0.16em;
+  }
+
+  .hud-status {
+    font-size: 0.66rem;
+    padding: 0.35rem 0.65rem;
+  }
+
+  .corner {
+    width: 16px;
+    height: 16px;
+  }
+
+  .tl { top: 4rem; left: 0.9rem; }
+  .tr { top: 4rem; right: 0.9rem; }
+  .bl { bottom: 0.9rem; left: 0.9rem; }
+  .br { bottom: 0.9rem; right: 0.9rem; }
+
+  .curtain-center-tag {
+    bottom: 18%;
+    letter-spacing: 0.2em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hint-dot { animation: none; }
+}
