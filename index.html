@@ -1,230 +1,370 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Project X — Beyblade X Inspired</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Rajdhani:wght@400;600;700&display=swap"
-    rel="stylesheet"
-  />
-  <link rel="stylesheet" href="style.css" />
-</head>
-<body>
-  <!-- Scroll progress bar -->
-  <div class="progress-rail" aria-hidden="true">
-    <div class="progress-fill" id="progressFill"></div>
-  </div>
-
-  <!-- Minimal futuristic HUD -->
-  <header class="hud-top">
-    <div class="brand">
-      <span class="brand-dot"></span>
-      <span>PROJECT<span class="accent">X</span></span>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Afterline — January 2027 Schedule</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Rajdhani:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="index.css" />
+  </head>
+  <body>
+    <!-- Scroll progress bar -->
+    <div class="progress-rail" aria-hidden="true">
+      <div class="progress-fill" id="progressFill"></div>
     </div>
-    <div class="hud-status">
-      <span class="status-label">X-SYSTEM</span>
-      <span class="status-value" id="hudPercent">00%</span>
-    </div>
-  </header>
 
-  <!-- Tall scroll track driving parallax & curtain reveal -->
-  <main class="scroll-track" id="scrollTrack">
-    <section class="stage" aria-label="Project X Launch Showcase">
-
-      <!-- Layer 1: Deep parallax background -->
-      <div class="layer layer-bg" aria-hidden="true">
-        <div class="grid-plane"></div>
-        <div class="radial-aura"></div>
+    <!-- Minimal futuristic HUD -->
+    <header class="hud-top">
+      <div class="brand">
+        <img class="brand-logo" src="afterline-logo.png" alt="Afterline Logo" />
+        <span>AFTER<span class="accent">LINE</span></span>
       </div>
-
-      <!-- Layer 2: Midground Beyblade X stadium / X-rail rings (parallax + counter-rotation) -->
-      <div class="layer layer-rings" aria-hidden="true">
-        <svg class="arena-ring ring-outer" viewBox="0 0 800 800" fill="none">
-          <circle cx="400" cy="400" r="370" stroke="rgba(0, 240, 255, 0.16)" stroke-width="2" stroke-dasharray="28 16" />
-          <circle cx="400" cy="400" r="340" stroke="rgba(255, 46, 99, 0.22)" stroke-width="1.5" stroke-dasharray="8 22" />
-          <circle cx="400" cy="400" r="300" stroke="rgba(255, 255, 255, 0.08)" stroke-width="1" />
-        </svg>
-        <svg class="arena-ring ring-inner" viewBox="0 0 600 600" fill="none">
-          <circle cx="300" cy="300" r="245" stroke="rgba(0, 240, 255, 0.35)" stroke-width="3" stroke-dasharray="70 30 14 30" />
-          <circle cx="300" cy="300" r="210" stroke="rgba(26, 109, 255, 0.3)" stroke-width="2" stroke-dasharray="160 40" />
-          <!-- X-Line gear teeth hints -->
-          <g stroke="rgba(0, 240, 255, 0.25)" stroke-width="3">
-            <line x1="300" y1="22" x2="300" y2="45" />
-            <line x1="300" y1="555" x2="300" y2="578" />
-            <line x1="22" y1="300" x2="45" y2="300" />
-            <line x1="555" y1="300" x2="578" y2="300" />
-            <line x1="103" y1="103" x2="120" y2="120" />
-            <line x1="480" y1="480" x2="497" y2="497" />
-            <line x1="497" y1="103" x2="480" y2="120" />
-            <line x1="120" y1="480" x2="103" y2="497" />
-          </g>
-        </svg>
+      <div class="hud-status">
+        <span class="status-label">JAN 2027</span>
+        <span class="status-value" id="hudPercent">00%</span>
       </div>
+    </header>
 
-      <!-- Layer 3A: Welcome to 2027 (appears first when curtain opens) -->
-      <div class="layer layer-welcome" id="welcomeLayer">
-        <div class="reveal-card">
-          <p class="eyebrow">X-LINE TRANSMISSION</p>
-          <h2 class="welcome-title">
-            Welcome to <span class="x-inline">2027</span>
-          </h2>
-          <div class="divider-line" aria-hidden="true"></div>
-          <p class="reveal-sub">SCROLL TO REVEAL WHAT'S NEXT</p>
+    <!-- Tall scroll track driving parallax & curtain reveal -->
+    <main class="scroll-track" id="scrollTrack">
+      <section class="stage" aria-label="Afterline January 2027 Schedule">
+        <!-- Layer 1: Deep parallax background -->
+        <div class="layer layer-bg" aria-hidden="true">
+          <div class="grid-plane"></div>
+          <div class="radial-aura"></div>
         </div>
-      </div>
 
-      <!-- Layer 3B: Revealed content behind the X curtain ("Upcomming Project X 2027") -->
-      <div class="layer layer-reveal" id="revealLayer">
-        <div class="reveal-card">
-          <p class="eyebrow">BEYBLADE X &bull; NEXT ERA</p>
-          <h1 class="reveal-title">
-            <span class="title-glow">Upcomming</span>
-            <span class="title-main">Project <span class="x-inline">X</span> 2027</span>
-          </h1>
-          <div class="divider-line" aria-hidden="true"></div>
-          <p class="reveal-sub">
-            EXTREME DASH PROTOCOL &mdash; PREPARE FOR LAUNCH
-          </p>
-          <div class="meta-chips">
-            <span class="chip">X-LINE READY</span>
-            <span class="chip chip-accent">SEASON 2027</span>
-            <span class="chip">PROTOTYPE V1</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Layer 4: Foreground energy particles (faster parallax) -->
-      <div class="layer layer-sparks" id="sparksLayer" aria-hidden="true"></div>
-
-      <!-- Layer 5: Giant Futuristic X Curtain (splits open on scroll) -->
-      <div class="layer layer-curtain" aria-hidden="true">
-        <!-- Energy seam glowing right in the middle before it splits -->
-        <div class="seam-flash"></div>
-
-        <!-- Left Half of the Curtain + Left Blade of Giant X -->
-        <div class="curtain-half curtain-left">
-          <div class="curtain-panel panel-left">
-            <div class="panel-tech-lines"></div>
-          </div>
-          <svg class="x-half-svg x-svg-left" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid meet">
-            <defs>
-              <linearGradient id="bladeGradLeft" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#0b1a2f" />
-                <stop offset="48%" stop-color="#132c4f" />
-                <stop offset="100%" stop-color="#060c18" />
-              </linearGradient>
-              <linearGradient id="edgeCyan" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#00f0ff" />
-                <stop offset="55%" stop-color="#1a6dff" />
-                <stop offset="100%" stop-color="#ff2e63" />
-              </linearGradient>
-              <filter id="neonGlow" x="-25%" y="-25%" width="150%" height="150%">
-                <feGaussianBlur stdDeviation="8" result="blur" />
-                <feMerge>
-                  <feMergeNode in="blur" />
-                  <feMergeNode in="SourceGraphic" />
-                </feMerge>
-              </filter>
-            </defs>
-            <!-- Outer metallic bevel -->
-            <path
-              d="M 80 70 L 295 70 L 500 355 L 500 645 L 295 930 L 80 930 L 385 500 Z"
-              fill="url(#bladeGradLeft)"
-              stroke="url(#edgeCyan)"
-              stroke-width="10"
-              stroke-linejoin="bevel"
+        <!-- Layer 2: Midground Beyblade X stadium / X-rail rings -->
+        <div class="layer layer-rings" aria-hidden="true">
+          <svg class="arena-ring ring-outer" viewBox="0 0 800 800" fill="none">
+            <circle
+              cx="400"
+              cy="400"
+              r="370"
+              stroke="rgba(167, 139, 250, 0.2)"
+              stroke-width="2"
+              stroke-dasharray="28 16"
             />
-            <!-- Inner core energy stripe -->
-            <path
-              d="M 155 120 L 265 120 L 492 435 L 492 565 L 265 880 L 155 880 L 422 500 Z"
-              fill="rgba(0, 240, 255, 0.08)"
-              stroke="#00f0ff"
-              stroke-width="4"
-              filter="url(#neonGlow)"
+            <circle
+              cx="400"
+              cy="400"
+              r="340"
+              stroke="rgba(205, 238, 247, 0.24)"
+              stroke-width="1.5"
+              stroke-dasharray="8 22"
             />
-            <!-- Center razor highlight -->
-            <line x1="498" y1="355" x2="498" y2="645" stroke="#ffffff" stroke-width="4" opacity="0.9" filter="url(#neonGlow)" />
-            <!-- Technical accents -->
-            <path d="M 180 220 L 290 370" stroke="rgba(0,240,255,0.45)" stroke-width="3" />
-            <path d="M 180 780 L 290 630" stroke="rgba(255,46,99,0.55)" stroke-width="3" />
+            <circle
+              cx="400"
+              cy="400"
+              r="300"
+              stroke="rgba(255, 255, 255, 0.08)"
+              stroke-width="1"
+            />
+          </svg>
+          <svg class="arena-ring ring-inner" viewBox="0 0 600 600" fill="none">
+            <circle
+              cx="300"
+              cy="300"
+              r="245"
+              stroke="rgba(124, 58, 237, 0.38)"
+              stroke-width="3"
+              stroke-dasharray="70 30 14 30"
+            />
+            <circle
+              cx="300"
+              cy="300"
+              r="210"
+              stroke="rgba(205, 238, 247, 0.3)"
+              stroke-width="2"
+              stroke-dasharray="160 40"
+            />
+            <g stroke="rgba(205, 238, 247, 0.28)" stroke-width="3">
+              <line x1="300" y1="22" x2="300" y2="45" />
+              <line x1="300" y1="555" x2="300" y2="578" />
+              <line x1="22" y1="300" x2="45" y2="300" />
+              <line x1="555" y1="300" x2="578" y2="300" />
+              <line x1="103" y1="103" x2="120" y2="120" />
+              <line x1="480" y1="480" x2="497" y2="497" />
+              <line x1="497" y1="103" x2="480" y2="120" />
+              <line x1="120" y1="480" x2="103" y2="497" />
+            </g>
           </svg>
         </div>
 
-        <!-- Right Half of the Curtain + Right Blade of Giant X -->
-        <div class="curtain-half curtain-right">
-          <div class="curtain-panel panel-right">
-            <div class="panel-tech-lines"></div>
+        <!-- Layer 3A: Welcome to 2027 -->
+        <div class="layer layer-welcome" id="welcomeLayer">
+          <div class="reveal-card">
+            <p class="eyebrow">AFTERLINE &bull; TRANSMISSION</p>
+            <h2 class="welcome-title">
+              Welcome to <span class="x-inline">2027</span>
+            </h2>
+            <div class="divider-line" aria-hidden="true"></div>
+            <p class="reveal-sub">SCROLL TO VIEW JANUARY SCHEDULE</p>
           </div>
-          <svg class="x-half-svg x-svg-right" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid meet">
-            <defs>
-              <linearGradient id="bladeGradRight" x1="100%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#0b1a2f" />
-                <stop offset="48%" stop-color="#132c4f" />
-                <stop offset="100%" stop-color="#060c18" />
-              </linearGradient>
-              <linearGradient id="edgeCyanRight" x1="100%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#ff2e63" />
-                <stop offset="45%" stop-color="#1a6dff" />
-                <stop offset="100%" stop-color="#00f0ff" />
-              </linearGradient>
-              <filter id="neonGlowRight" x="-25%" y="-25%" width="150%" height="150%">
-                <feGaussianBlur stdDeviation="8" result="blur" />
-                <feMerge>
-                  <feMergeNode in="blur" />
-                  <feMergeNode in="SourceGraphic" />
-                </feMerge>
-              </filter>
-            </defs>
-            <!-- Outer metallic bevel -->
-            <path
-              d="M 920 70 L 705 70 L 500 355 L 500 645 L 705 930 L 920 930 L 615 500 Z"
-              fill="url(#bladeGradRight)"
-              stroke="url(#edgeCyanRight)"
-              stroke-width="10"
-              stroke-linejoin="bevel"
-            />
-            <!-- Inner core energy stripe -->
-            <path
-              d="M 845 120 L 735 120 L 508 435 L 508 565 L 735 880 L 845 880 L 578 500 Z"
-              fill="rgba(255, 46, 99, 0.08)"
-              stroke="#00f0ff"
-              stroke-width="4"
-              filter="url(#neonGlowRight)"
-            />
-            <!-- Center razor highlight -->
-            <line x1="502" y1="355" x2="502" y2="645" stroke="#ffffff" stroke-width="4" opacity="0.9" filter="url(#neonGlowRight)" />
-            <!-- Technical accents -->
-            <path d="M 820 220 L 710 370" stroke="rgba(255,46,99,0.55)" stroke-width="3" />
-            <path d="M 820 780 L 710 630" stroke="rgba(0,240,255,0.45)" stroke-width="3" />
-          </svg>
         </div>
 
-        <!-- Subtle center badge sitting on the closed X -->
-        <div class="curtain-center-tag">
-          <span>3 &bull; 2 &bull; 1 &bull; GO SHOOT</span>
+        <!-- Layer 3B: Upcoming Event Schedules — displayed one by one on scroll -->
+        <div class="layer layer-events" id="eventsLayer">
+          <!-- Event 01 -->
+          <article class="event-slide" id="eventSlide0" data-index="0">
+            <div class="event-spotlight">
+              <div class="spotlight-top">
+                <span class="collab-pill">COLLABORATION &bull; JAN 2027</span>
+                <span class="step-badge">01 / 04</span>
+              </div>
+              <div class="event-head">
+                <span class="event-num">01</span>
+                <div class="event-heading">
+                  <h3>BEST of the BEST</h3>
+                  <span class="event-type">BATTLE</span>
+                </div>
+              </div>
+              <div class="event-body">
+                <p class="event-date">8 January 2027</p>
+                <p class="event-class">Afterline Champions</p>
+                <span class="prize-pill">PRIZE: UX-15 set</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Event 02 -->
+          <article class="event-slide" id="eventSlide1" data-index="1">
+            <div class="event-spotlight">
+              <div class="spotlight-top">
+                <span class="collab-pill">COLLABORATION &bull; JAN 2027</span>
+                <span class="step-badge">02 / 04</span>
+              </div>
+              <div class="event-head">
+                <span class="event-num">02</span>
+                <div class="event-heading">
+                  <h3>GIRL's ONLY</h3>
+                  <span class="event-type">BATTLE</span>
+                </div>
+              </div>
+              <div class="event-body">
+                <p class="event-date">17 January 2027</p>
+                <p class="event-class">Open Class</p>
+                <span class="prize-pill">PRIZE: CX-16 set, etc</span>
+              </div>
+              <div class="event-audience">
+                <span class="aud-label">Audience</span>
+                <span class="aud-pill">Public</span>
+                <span class="aud-pill">Cross Community at Vega</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Event 03 -->
+          <article class="event-slide" id="eventSlide2" data-index="2">
+            <div class="event-spotlight">
+              <div class="spotlight-top">
+                <span class="collab-pill">COLLABORATION &bull; JAN 2027</span>
+                <span class="step-badge">03 / 04</span>
+              </div>
+              <div class="event-head">
+                <span class="event-num">03</span>
+                <div class="event-heading">
+                  <h3>KIDDO</h3>
+                  <span class="event-type">BATTLE</span>
+                </div>
+              </div>
+              <div class="event-body">
+                <p class="event-date">24 January 2027</p>
+                <p class="event-class">All kids</p>
+                <span class="prize-pill">PRIZE: BX-46 set, etc</span>
+              </div>
+              <div class="event-audience">
+                <span class="aud-label">Audience</span>
+                <span class="aud-pill">Public</span>
+                <span class="aud-pill">Community Members</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Event 04 -->
+          <article class="event-slide" id="eventSlide3" data-index="3">
+            <div class="event-spotlight">
+              <div class="spotlight-top">
+                <span class="collab-pill">COLLABORATION &bull; JAN 2027</span>
+                <span class="step-badge">04 / 04</span>
+              </div>
+              <div class="event-head">
+                <span class="event-num">04</span>
+                <div class="event-heading">
+                  <h3>G3</h3>
+                  <span class="event-type">TOURNAMENT</span>
+                </div>
+              </div>
+              <div class="event-body">
+                <p class="event-date">30 &amp; 31 January 2027</p>
+                <p class="event-class">Regular &amp; Open Class</p>
+                <span class="prize-pill official-pill"
+                  >Official BBX Tournament</span
+                >
+              </div>
+              <div class="event-audience">
+                <span class="aud-label">Audience</span>
+                <span class="aud-pill">Public</span>
+                <span class="aud-pill">Community Members</span>
+              </div>
+            </div>
+          </article>
         </div>
-      </div>
 
-      <!-- Corner HUD brackets -->
-      <div class="corner tl" aria-hidden="true"></div>
-      <div class="corner tr" aria-hidden="true"></div>
-      <div class="corner bl" aria-hidden="true"></div>
-      <div class="corner br" aria-hidden="true"></div>
+        <!-- Layer 3C: Final Summary — All 4 Schedules Together -->
+        <div class="layer layer-summary" id="summaryLayer">
+          <div class="schedule-shell">
+            <div class="schedule-header">
+              <div class="schedule-title-group">
+                <p class="eyebrow">AFTERLINE &bull; FULL SCHEDULE</p>
+                <h2 class="schedule-title">
+                  JANUARY <span class="year-accent">2027</span>
+                </h2>
+              </div>
+              <div class="collab-pill">COLLABORATION</div>
+            </div>
 
-      <!-- Scroll cue -->
-      <div class="scroll-hint" id="scrollHint" aria-hidden="true">
-        <span class="hint-text">SCROLL TO OPEN</span>
-        <div class="hint-line">
-          <span class="hint-dot"></span>
+            <div class="summary-grid">
+              <article class="summary-card">
+                <div class="summary-head">
+                  <span class="summary-num">01</span>
+                  <div>
+                    <h3>BEST of the BEST</h3>
+                    <span class="summary-type">BATTLE</span>
+                  </div>
+                </div>
+                <div class="summary-body">
+                  <p class="summary-date">8 January 2027</p>
+                  <p class="summary-class">Afterline Champions</p>
+                  <span class="summary-prize">PRIZE: UX-15 set</span>
+                </div>
+              </article>
+
+              <article class="summary-card">
+                <div class="summary-head">
+                  <span class="summary-num">02</span>
+                  <div>
+                    <h3>GIRL's ONLY</h3>
+                    <span class="summary-type">BATTLE</span>
+                  </div>
+                </div>
+                <div class="summary-body">
+                  <p class="summary-date">17 January 2027</p>
+                  <p class="summary-class">Open Class</p>
+                  <span class="summary-prize">PRIZE: CX-16 set, etc</span>
+                </div>
+                <div class="summary-aud">
+                  <span class="aud-pill">Public</span>
+                  <span class="aud-pill">Cross Community at Vega</span>
+                </div>
+              </article>
+
+              <article class="summary-card">
+                <div class="summary-head">
+                  <span class="summary-num">03</span>
+                  <div>
+                    <h3>KIDDO</h3>
+                    <span class="summary-type">BATTLE</span>
+                  </div>
+                </div>
+                <div class="summary-body">
+                  <p class="summary-date">24 January 2027</p>
+                  <p class="summary-class">All kids</p>
+                  <span class="summary-prize">PRIZE: BX-46 set, etc</span>
+                </div>
+                <div class="summary-aud">
+                  <span class="aud-pill">Public</span>
+                  <span class="aud-pill">Community Members</span>
+                </div>
+              </article>
+
+              <article class="summary-card">
+                <div class="summary-head">
+                  <span class="summary-num">04</span>
+                  <div>
+                    <h3>G3</h3>
+                    <span class="summary-type">TOURNAMENT</span>
+                  </div>
+                </div>
+                <div class="summary-body">
+                  <p class="summary-date">30 &amp; 31 January 2027</p>
+                  <p class="summary-class">Regular &amp; Open Class</p>
+                  <span class="summary-prize official-pill"
+                    >Official BBX Tournament</span
+                  >
+                </div>
+                <div class="summary-aud">
+                  <span class="aud-pill">Public</span>
+                  <span class="aud-pill">Community Members</span>
+                </div>
+              </article>
+            </div>
+          </div>
         </div>
-      </div>
 
-    </section>
-  </main>
+        <!-- Layer 4: Foreground energy particles (parallax) -->
+        <div
+          class="layer layer-sparks"
+          id="sparksLayer"
+          aria-hidden="true"
+        ></div>
 
-  <script src="script.js"></script>
-</body>
+        <!-- Layer 5: Giant Afterline Wordmark Curtain (transparent uploaded logo, seamless center) -->
+        <div class="layer layer-curtain" aria-hidden="true">
+          <!-- Left Half -->
+          <div class="curtain-half curtain-left">
+            <div class="curtain-panel panel-left">
+              <div class="panel-tech-lines"></div>
+            </div>
+            <div class="curtain-logo-wrap wrap-left">
+              <img
+                class="full-wordmark-img"
+                src="afterline-wordmark.png"
+                alt="Afterline"
+              />
+            </div>
+          </div>
+
+          <!-- Right Half -->
+          <div class="curtain-half curtain-right">
+            <div class="curtain-panel panel-right">
+              <div class="panel-tech-lines"></div>
+            </div>
+            <div class="curtain-logo-wrap wrap-right">
+              <img
+                class="full-wordmark-img"
+                src="afterline-wordmark.png"
+                alt=""
+              />
+            </div>
+          </div>
+
+          <div class="curtain-center-tag">
+            <span>JANUARY 2027 &bull; COLLABORATION</span>
+          </div>
+        </div>
+
+        <!-- Corner HUD brackets -->
+        <div class="corner tl" aria-hidden="true"></div>
+        <div class="corner tr" aria-hidden="true"></div>
+        <div class="corner bl" aria-hidden="true"></div>
+        <div class="corner br" aria-hidden="true"></div>
+
+        <!-- Scroll cue -->
+        <div class="scroll-hint" id="scrollHint" aria-hidden="true">
+          <span class="hint-text">SCROLL TO OPEN</span>
+          <div class="hint-line">
+            <span class="hint-dot"></span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="index.js"></script>
+  </body>
 </html>
