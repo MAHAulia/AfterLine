@@ -5,6 +5,8 @@
   const sparksLayer = document.getElementById("sparksLayer");
   const slides = Array.from(document.querySelectorAll(".event-slide"));
   const summaryLayer = document.getElementById("summaryLayer");
+  const scrollHint = document.getElementById("scrollHint");
+  const hintText = document.getElementById("hintText");
 
   const clamp01 = (v) => Math.max(0, Math.min(1, v));
   const easeInOutCubic = (t) =>
@@ -93,6 +95,20 @@
 
     // Stage 7: Final summary showing ALL 4 events together (76% -> 100%)
     updateSlide(summaryLayer, p, 0.76, 0.84, 1.00, 1.00, true);
+
+    // Dynamic scroll-down indicator across every stage
+    if (p < 0.14) {
+      hintText.textContent = "SCROLL DOWN TO OPEN";
+      scrollHint.classList.remove("is-hidden");
+    } else if (p < 0.70) {
+      hintText.textContent = "SCROLL FOR NEXT";
+      scrollHint.classList.remove("is-hidden");
+    } else if (p < 0.86) {
+      hintText.textContent = "SCROLL FOR FULL SCHEDULE";
+      scrollHint.classList.remove("is-hidden");
+    } else {
+      scrollHint.classList.add("is-hidden");
+    }
 
     const pct = Math.round(p * 100);
     hudPercent.textContent = `${String(pct).padStart(2, "0")}%`;

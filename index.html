@@ -355,9 +355,14 @@
         <div class="corner bl" aria-hidden="true"></div>
         <div class="corner br" aria-hidden="true"></div>
 
-        <!-- Scroll cue -->
+        <!-- Scroll cue (dynamic text throughout all sections) -->
         <div class="scroll-hint" id="scrollHint" aria-hidden="true">
-          <span class="hint-text">SCROLL TO OPEN</span>
+          <div class="hint-pill">
+            <span class="hint-text" id="hintText">SCROLL DOWN TO OPEN</span>
+            <svg class="hint-chevron" viewBox="0 0 24 24" fill="none">
+              <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
           <div class="hint-line">
             <span class="hint-dot"></span>
           </div>
